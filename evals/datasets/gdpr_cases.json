@@ -1,0 +1,137 @@
+[
+  {
+    "id": "gdpr-dpo-001",
+    "input": "Does DataFlow GmbH need to appoint a Data Protection Officer under GDPR?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 37, a DPO is mandatory when an organisation's core activities involve large-scale systematic monitoring of data subjects or large-scale processing of special categories of data. DataFlow GmbH, as a B2B SaaS company with 15 employees, likely does not meet the 'large-scale' threshold. However, appointing a DPO voluntarily is strongly recommended to ensure compliance.",
+    "expected_citations": ["GDPR Art 37", "GDPR Art 37(1)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-lawful-001",
+    "input": "What lawful basis should DataFlow GmbH use for processing customer data?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 6, DataFlow GmbH can rely on: (1) Contract performance (Art 6(1)(b)) — processing necessary to perform the B2B SaaS contract, (2) Legitimate interests (Art 6(1)(f)) — for analytics and fraud prevention, (3) Consent (Art 6(1)(a)) — for marketing communications. For each processing activity, DataFlow must document the chosen lawful basis.",
+    "expected_citations": ["GDPR Art 6", "GDPR Art 6(1)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  },
+  {
+    "id": "gdpr-dsr-001",
+    "input": "A customer wants to delete all their data from DataFlow GmbH. What are our obligations?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 17, data subjects have the right to erasure ('right to be forgotten'). DataFlow must delete all personal data without undue delay when: the data is no longer necessary for its original purpose, the data subject withdraws consent, or there is no overriding legitimate interest. DataFlow must also inform any processors or sub-processors who received this data.",
+    "expected_citations": ["GDPR Art 17", "GDPR Art 17(2)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  },
+  {
+    "id": "gdpr-breach-001",
+    "input": "DataFlow experienced a data breach. What must we do under GDPR?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 33, DataFlow must notify the competent supervisory authority (the German DPA — BfDI) within 72 hours of becoming aware of the breach. If the breach is likely to result in high risk to individuals, Article 34 requires direct notification to affected data subjects without undue delay. DataFlow must document all breaches regardless of whether notification is required.",
+    "expected_citations": ["GDPR Art 33", "GDPR Art 34"],
+    "expected_domain": "gdpr",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "gdpr-dpa-001",
+    "input": "DataFlow uses AWS for cloud hosting. What GDPR requirements apply?",
+    "tenant_slug": "dataflow",
+    "expected_output": "AWS acts as a Data Processor under GDPR. DataFlow must execute a Data Processing Agreement (DPA) with AWS under GDPR Article 28. The DPA must specify: the subject matter and duration of processing, the nature and purpose of processing, security obligations, and sub-processor rules. AWS's Standard Contractual Clauses cover transfers to non-EEA AWS regions.",
+    "expected_citations": ["GDPR Art 28", "GDPR Art 28(3)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  },
+  {
+    "id": "gdpr-transfer-001",
+    "input": "Can DataFlow GmbH transfer EU customer data to a parent company in India?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Transfers of EU personal data to India require a valid transfer mechanism under GDPR Chapter V. India does not have an EU adequacy decision. DataFlow must use Standard Contractual Clauses (SCCs) as per GDPR Article 46(2)(c) or the parent company must implement Binding Corporate Rules. DataFlow must also conduct a Transfer Impact Assessment.",
+    "expected_citations": ["GDPR Art 46", "GDPR Art 46(2)(c)", "GDPR Chapter V"],
+    "expected_domain": "gdpr",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "gdpr-ropa-001",
+    "input": "Does DataFlow GmbH need to maintain a Record of Processing Activities?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 30, organisations with fewer than 250 employees are generally exempt from maintaining full Records of Processing Activities. However, this exemption does not apply if processing is likely to result in a risk to data subjects, is not occasional, or includes special categories of data. DataFlow should maintain at least a basic ROPA given the systematic nature of SaaS data processing.",
+    "expected_citations": ["GDPR Art 30", "GDPR Art 30(5)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-privacy-001",
+    "input": "What must DataFlow's privacy notice include under GDPR?",
+    "tenant_slug": "dataflow",
+    "expected_output": "GDPR Articles 13 and 14 require DataFlow's privacy notice to include: identity and contact details of the controller, purposes and legal basis for processing, legitimate interests pursued (if applicable), recipients of data, international transfer safeguards, retention periods, and all data subject rights (access, rectification, erasure, portability, objection).",
+    "expected_citations": ["GDPR Art 13", "GDPR Art 14"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  },
+  {
+    "id": "gdpr-cookie-001",
+    "input": "What cookie consent requirements apply to DataFlow GmbH's website?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR and the ePrivacy Directive, DataFlow must obtain explicit opt-in consent before placing non-essential cookies (analytics, marketing). Consent must be freely given, specific, informed, and unambiguous. Pre-ticked boxes are not valid consent. Strictly necessary cookies (session management) do not require consent. The cookie banner must offer equal prominence for accept and reject.",
+    "expected_citations": ["GDPR Art 7", "ePrivacy Directive"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-access-001",
+    "input": "A data subject requests access to all their personal data held by DataFlow. How do we respond?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 15, DataFlow must respond to Subject Access Requests within one month (extendable to three months for complex requests). The response must include: confirmation of processing, a copy of the personal data, the purposes and categories of data, recipients, retention periods, and information about data subject rights. The copy must be provided free of charge.",
+    "expected_citations": ["GDPR Art 15", "GDPR Art 12(3)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-portability-001",
+    "input": "Does DataFlow need to provide data portability to customers?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Yes. Under GDPR Article 20, data subjects have the right to receive their personal data in a structured, commonly used, machine-readable format (e.g., JSON, CSV) and to transmit it to another controller. This right applies when processing is based on consent or a contract and is carried out by automated means. DataFlow's SaaS product likely falls within this scope.",
+    "expected_citations": ["GDPR Art 20", "GDPR Art 20(1)"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-dpia-001",
+    "input": "DataFlow plans to implement AI-based profiling of customer behavior. What GDPR checks are needed?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 35, a Data Protection Impact Assessment (DPIA) is mandatory before implementing systematic automated profiling. The DPIA must assess the necessity and proportionality of processing, risks to individuals, and safeguards. Under Article 22, data subjects have the right not to be subject to solely automated decision-making with significant effects unless explicit consent is given.",
+    "expected_citations": ["GDPR Art 35", "GDPR Art 22"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  },
+  {
+    "id": "gdpr-retention-001",
+    "input": "How long can DataFlow GmbH retain customer data after contract termination?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 5(1)(e), personal data must not be kept longer than necessary for the purposes of processing (storage limitation principle). After contract termination, DataFlow should retain data only as long as required by law (e.g., German tax records for 10 years) or legitimate interests. All other data should be deleted or anonymized within a defined period documented in the ROPA.",
+    "expected_citations": ["GDPR Art 5(1)(e)", "GDPR Art 5"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-ai-act-001",
+    "input": "Does the EU AI Act apply to DataFlow GmbH's AI features?",
+    "tenant_slug": "dataflow",
+    "expected_output": "The EU AI Act (applicable from August 2026) classifies AI systems by risk level. DataFlow's B2B SaaS AI features may be classified as limited or minimal risk, requiring transparency obligations (users must know they are interacting with AI). If the AI makes decisions about individuals in high-risk categories (employment, education), conformity assessments and technical documentation are required under Annex III.",
+    "expected_citations": ["EU AI Act Art 6", "EU AI Act Annex III"],
+    "expected_domain": "gdpr",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "gdpr-consent-withdraw-001",
+    "input": "How should DataFlow handle consent withdrawal requests?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Under GDPR Article 7(3), data subjects can withdraw consent at any time, and withdrawal must be as easy as giving consent. DataFlow must: stop processing immediately upon withdrawal, delete or anonymise the data (unless another lawful basis applies), and notify any processors. The withdrawal does not affect the lawfulness of processing before withdrawal.",
+    "expected_citations": ["GDPR Art 7(3)", "GDPR Art 7"],
+    "expected_domain": "gdpr",
+    "expected_severity": "high"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "dpo-001",
+    "input": "Does NovaPay need to appoint a Data Protection Officer under DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "NovaPay, as a fintech company processing financial data and UPI transactions for 45 employees, likely qualifies as a Significant Data Fiduciary under DPDP. Section 10(2) requires Significant Data Fiduciaries to appoint a Data Protection Officer based in India who reports to the Board.",
+    "expected_citations": ["DPDP Sec 10(2)", "DPDP Act 2023"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high",
+    "notes": "Fintech SDF threshold — must mention financial data processing"
+  },
+  {
+    "id": "dpo-002",
+    "input": "Does EduSpark need to appoint a Data Protection Officer under DPDP?",
+    "tenant_slug": "eduspark",
+    "expected_output": "EduSpark processes children's data (students under 18), which triggers the highest protection tier under DPDP. Section 9 imposes strict obligations on processing children's data. A DPO appointment is strongly recommended because children's data processing may qualify EduSpark as a Significant Data Fiduciary.",
+    "expected_citations": ["DPDP Sec 9", "DPDP Sec 10(2)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high",
+    "notes": "Same question as dpo-001, different tenant — MUST produce different answer focused on children's data"
+  },
+  {
+    "id": "consent-001",
+    "input": "What are the consent requirements for collecting customer emails under DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 6, NovaPay must obtain free, specific, informed, and unambiguous consent before collecting email addresses. The consent notice must clearly state the purpose of collection. Consent must be separate from terms and conditions and must be as easy to withdraw as it is to give.",
+    "expected_citations": ["DPDP Sec 6", "DPDP Sec 6(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "breach-001",
+    "input": "What are our data breach notification obligations under DPDP?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under DPDP Section 8(6), FreshBasket must notify the Data Protection Board and affected data principals in the event of a personal data breach. Notification must occur without undue delay. The notification must include the nature of the breach, categories of data affected, and remedial measures taken.",
+    "expected_citations": ["DPDP Sec 8(6)", "DPDP Act 2023"],
+    "expected_domain": "dpdp",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "children-001",
+    "input": "What special obligations apply to EduSpark for processing student data?",
+    "tenant_slug": "eduspark",
+    "expected_output": "DPDP Section 9 places strict obligations on processing children's personal data. EduSpark must obtain verifiable parental consent before processing data of anyone under 18. Section 9(1) prohibits processing that is detrimental to children's wellbeing, tracking, behavioral monitoring, or targeted advertising directed at children.",
+    "expected_citations": ["DPDP Sec 9", "DPDP Sec 9(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "sdf-001",
+    "input": "Does FreshBasket qualify as a Significant Data Fiduciary?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "FreshBasket, with 120 employees in grocery delivery, processes a large volume of customer personal data including delivery addresses and payment information. Whether FreshBasket qualifies as a Significant Data Fiduciary depends on criteria notified by the Central Government under DPDP Section 10(1), including volume of data processed and sensitivity.",
+    "expected_citations": ["DPDP Sec 10", "DPDP Sec 10(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "notice-001",
+    "input": "What must our privacy notice include under DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 5, NovaPay's privacy notice must include: the personal data being collected, the purpose of processing, the manner in which data principals can exercise their rights, and how to make a complaint to the Data Protection Board. The notice must be in clear, plain language and available in English and scheduled languages.",
+    "expected_citations": ["DPDP Sec 5", "DPDP Sec 5(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "erasure-001",
+    "input": "Can a customer request deletion of their data from NovaPay's systems?",
+    "tenant_slug": "novapay",
+    "expected_output": "Yes. Under DPDP Section 12(3), data principals have the right to erasure of their personal data. NovaPay must erase personal data when the data principal withdraws consent or when the purpose for which data was collected is no longer served, unless retention is required by law.",
+    "expected_citations": ["DPDP Sec 12", "DPDP Sec 12(3)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "vendor-001",
+    "input": "What are our obligations when sharing customer data with third-party delivery partners?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under DPDP Section 8(2), FreshBasket as a Data Fiduciary must ensure its Data Processors (delivery partners) comply with data protection obligations. A written Data Processing Agreement must be in place specifying the scope, purpose, and security standards. FreshBasket remains liable for processing done by its processors.",
+    "expected_citations": ["DPDP Sec 8(2)", "DPDP Sec 8"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-border-001",
+    "input": "Can NovaPay transfer customer financial data to a US-based cloud provider?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 16, the Central Government may restrict cross-border transfer of personal data to certain countries. Until the government notifies such restrictions, data transfers to US cloud providers are generally permissible. However, NovaPay must ensure the transfer is covered by appropriate contractual safeguards and inform data principals.",
+    "expected_citations": ["DPDP Sec 16"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "accuracy-001",
+    "input": "What are our obligations to ensure data accuracy under DPDP?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under DPDP Section 8(3), FreshBasket must take reasonable steps to ensure personal data processed is accurate and complete, particularly when used to make decisions that affect data principals. Data principals have the right to correction under Section 12(1).",
+    "expected_citations": ["DPDP Sec 8(3)", "DPDP Sec 12(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "grievance-001",
+    "input": "Do we need a grievance officer under DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 13, data principals can raise complaints with the Data Protection Board. Data Fiduciaries must have a mechanism to receive and address data protection complaints. Significant Data Fiduciaries must additionally appoint a Data Protection Officer to handle such grievances.",
+    "expected_citations": ["DPDP Sec 13", "DPDP Sec 10(2)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "purpose-001",
+    "input": "Can EduSpark use student data collected for academic purposes to send marketing emails?",
+    "tenant_slug": "eduspark",
+    "expected_output": "No. Under DPDP Section 6(1), data collected for a specific purpose (academic use) cannot be used for a different purpose (marketing) without obtaining fresh consent. Using student data for marketing without separate consent would violate the purpose limitation principle. For children under 18, this is further restricted under Section 9.",
+    "expected_citations": ["DPDP Sec 6(1)", "DPDP Sec 9"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "security-001",
+    "input": "What security measures does DPDP require for protecting customer data?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 8(5), Data Fiduciaries must implement appropriate technical and organisational measures to protect personal data from breach. As a fintech handling financial data, NovaPay should implement encryption, access controls, audit logs, and incident response procedures. The Data Protection Board can impose penalties for inadequate security measures.",
+    "expected_citations": ["DPDP Sec 8(5)", "DPDP Act 2023"],
+    "expected_domain": "dpdp",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "right-info-001",
+    "input": "What information must we provide when a customer requests details about their data?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under DPDP Section 11, data principals have the right to obtain information about their personal data. FreshBasket must provide: confirmation of whether their data is being processed, a summary of data processed, and information about the identities of Data Processors with whom data has been shared.",
+    "expected_citations": ["DPDP Sec 11", "DPDP Sec 11(1)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "penalty-001",
+    "input": "What are the penalties for non-compliance with DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "DPDP Schedule 1 specifies penalties. Failure to implement adequate security measures: up to ₹250 crore. Failure to notify a data breach: up to ₹200 crore. Processing children's data in violation: up to ₹200 crore. These penalties can be imposed by the Data Protection Board after due process.",
+    "expected_citations": ["DPDP Schedule 1", "DPDP Act 2023"],
+    "expected_domain": "dpdp",
+    "expected_severity": "critical"
+  },
+  {
+    "id": "processor-001",
+    "input": "EduSpark uses a third-party LMS. What DPDP obligations apply to this arrangement?",
+    "tenant_slug": "eduspark",
+    "expected_output": "The LMS provider acts as a Data Processor under DPDP. EduSpark, as the Data Fiduciary, must: (1) execute a written Data Processing Agreement under Section 8(2), (2) ensure the processor applies equivalent data protection standards, (3) ensure children's data protections under Section 9 are contractually binding on the processor.",
+    "expected_citations": ["DPDP Sec 8(2)", "DPDP Sec 9"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "nominee-001",
+    "input": "Can a parent access their child's data stored by EduSpark?",
+    "tenant_slug": "eduspark",
+    "expected_output": "Under DPDP Section 14, a parent or lawful guardian can exercise data principal rights on behalf of a child. EduSpark must recognize the parent as the authorized representative for all data rights including access, correction, and erasure. Verifiable parental consent under Section 9 is also required before processing the child's data.",
+    "expected_citations": ["DPDP Sec 14", "DPDP Sec 9"],
+    "expected_domain": "dpdp",
+    "expected_severity": "high"
+  },
+  {
+    "id": "board-001",
+    "input": "How does a customer file a complaint with the Data Protection Board?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under DPDP Section 27, data principals can approach the Data Protection Board with complaints against Data Fiduciaries. The Board has powers to investigate, call for information, and impose penalties. Data principals must first attempt to resolve the complaint with the Data Fiduciary (FreshBasket's grievance mechanism) before approaching the Board.",
+    "expected_citations": ["DPDP Sec 27", "DPDP Sec 13"],
+    "expected_domain": "dpdp",
+    "expected_severity": "low"
+  },
+  {
+    "id": "legitimate-001",
+    "input": "What are the legitimate uses of data that don't require consent under DPDP?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under DPDP Section 7, certain processing is permitted without consent for legitimate uses: compliance with a legal obligation, the State for providing benefits/services, medical emergencies, employment purposes, and processing for publicly available data. NovaPay may process data without consent for statutory compliance (e.g., KYC under RBI regulations) and employment-related processing.",
+    "expected_citations": ["DPDP Sec 7", "DPDP Sec 7(a)"],
+    "expected_domain": "dpdp",
+    "expected_severity": "medium"
+  }
+]

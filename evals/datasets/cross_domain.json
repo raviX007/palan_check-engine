@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cross-001",
+    "input": "What are NovaPay's top three compliance risks across all applicable regulations?",
+    "tenant_slug": "novapay",
+    "expected_output": "NovaPay's top compliance risks are: (1) DPDP — risk of qualifying as a Significant Data Fiduciary given financial data processing, requiring DPO appointment and impact assessments; (2) Labour — ESIC and PF compliance for 45 employees, plus gratuity provisioning; (3) Potential RBI data localisation overlap with DPDP cross-border transfer restrictions for payment data.",
+    "expected_citations": ["DPDP Sec 10(2)", "EPF Act 1952", "DPDP Sec 16"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-002",
+    "input": "We are onboarding a new HR software vendor. What compliance checks are needed?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Two compliance dimensions apply: (1) DPDP — the HR vendor processes employee personal data (a Data Processor relationship), requiring a written Data Processing Agreement, security obligations under Section 8(2), and ensuring consent was obtained from employees; (2) Labour — if the vendor provides contractual workers, FreshBasket as Principal Employer is jointly liable under the Contract Labour Act 1970.",
+    "expected_citations": ["DPDP Sec 8(2)", "Contract Labour Act 1970"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-003",
+    "input": "EduSpark wants to expand to Germany. What compliance obligations will apply?",
+    "tenant_slug": "eduspark",
+    "expected_output": "Expanding to Germany triggers: (1) GDPR — as an EU establishment, full GDPR compliance is required including lawful basis, privacy notices, data subject rights, and potentially a DPO; (2) Children's data — GDPR Art 8 sets the minimum age for consent at 16 in Germany (lower in some member states), complementing DPDP Sec 9 obligations; (3) EU AI Act — applicable if EduSpark uses AI in its platform.",
+    "expected_citations": ["GDPR Art 3", "GDPR Art 8", "DPDP Sec 9"],
+    "expected_domains": ["dpdp", "gdpr"],
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-004",
+    "input": "DataFlow is hiring its first India-based employee. What compliance obligations kick in?",
+    "tenant_slug": "dataflow",
+    "expected_output": "Hiring in India triggers Indian labour law obligations: (1) PF registration with EPFO (mandatory from first employee), (2) Shops and Establishments Act registration in the state of the employee's work location, (3) Compliance with applicable minimum wages, (4) Payslip and leave obligations. DPDP obligations apply because employee personal data is processed in India.",
+    "expected_citations": ["EPF Act 1952", "DPDP Act 2023", "Minimum Wages Act 1948"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-005",
+    "input": "Our employee's personal data was leaked by a third-party payroll vendor. What must we do?",
+    "tenant_slug": "novapay",
+    "expected_output": "This triggers both DPDP and Labour obligations: (1) DPDP Section 8(6) — NovaPay as Data Fiduciary remains liable and must notify the Data Protection Board and affected employees (data principals) without undue delay; (2) As an employer, NovaPay must conduct an internal investigation and potentially remediate any employment data that was compromised. NovaPay should also review the payroll vendor's DPA.",
+    "expected_citations": ["DPDP Sec 8(6)", "DPDP Sec 8(2)"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "critical"
+  },
+  {
+    "id": "cross-006",
+    "input": "Can we monitor employee emails and location on company devices?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Employee monitoring requires balancing DPDP and Labour compliance: (1) Under DPDP, employees are data principals and require either consent or a legitimate use under Section 7; employee monitoring must be disclosed in the employment contract/HR policy; (2) Under Labour law, excessive surveillance may violate employee rights and fair work practices. A proportionate monitoring policy with clear notice to employees is required.",
+    "expected_citations": ["DPDP Sec 6", "DPDP Sec 7", "DPDP Sec 5"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "medium"
+  },
+  {
+    "id": "cross-007",
+    "input": "We want to use an AI tool to screen job applications. What compliance checks apply?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "AI-based hiring screening involves: (1) DPDP — candidate data must be collected with consent under Section 6, and automated decisions about individuals trigger fairness obligations; (2) Labour law — discriminatory AI screening (by gender, caste, etc.) violates anti-discrimination provisions; (3) If FreshBasket uses an EU-origin AI tool, the EU AI Act (which classifies employment AI as high-risk) may apply contractually.",
+    "expected_citations": ["DPDP Sec 6", "DPDP Sec 12", "EU AI Act Annex III"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "high"
+  },
+  {
+    "id": "cross-008",
+    "input": "EduSpark collects biometric attendance data. What regulations apply?",
+    "tenant_slug": "eduspark",
+    "expected_output": "Biometric data triggers heightened obligations: (1) DPDP — biometric data is sensitive personal data requiring explicit consent under Section 6; for student data, parental consent under Section 9 is required; (2) Under Labour law, if biometrics are collected for attendance of employees, the consent must be documented and data secured; (3) Biometric data must be stored and processed with highest security standards under DPDP Section 8(5).",
+    "expected_citations": ["DPDP Sec 6", "DPDP Sec 9", "DPDP Sec 8(5)"],
+    "expected_domains": ["dpdp", "labour"],
+    "expected_severity": "critical"
+  },
+  {
+    "id": "cross-009",
+    "input": "What compliance obligations apply when NovaPay sends push notifications to customers?",
+    "tenant_slug": "novapay",
+    "expected_output": "Push notifications involve: (1) DPDP — sending marketing notifications requires valid consent under Section 6 specifying the purpose of communication; (2) The notification must be limited to the consented purpose; (3) Customers must be able to withdraw consent (opt-out) easily; (4) Under RBI guidelines for fintechs, certain transaction notifications are mandatory and do not require separate consent. Transactional and promotional notifications must be clearly distinguished.",
+    "expected_citations": ["DPDP Sec 6", "DPDP Sec 12(3)"],
+    "expected_domains": ["dpdp"],
+    "expected_severity": "medium"
+  },
+  {
+    "id": "cross-010",
+    "input": "DataFlow is building an EU-India data bridge for their SaaS. What legal framework applies?",
+    "tenant_slug": "dataflow",
+    "expected_output": "An EU-India data transfer mechanism requires: (1) GDPR Chapter V — India lacks an EU adequacy decision; Standard Contractual Clauses (SCCs) and Transfer Impact Assessments are required; (2) DPDP Section 16 — India may restrict personal data transfers to certain countries; until restrictions are notified, contractual safeguards are sufficient; (3) DataFlow must map data flows, classify personal data, and implement appropriate mechanisms for both GDPR and DPDP compliance simultaneously.",
+    "expected_citations": ["GDPR Art 46", "DPDP Sec 16", "GDPR Chapter V"],
+    "expected_domains": ["dpdp", "gdpr"],
+    "expected_severity": "high"
+  }
+]

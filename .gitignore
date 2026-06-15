@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Runtime-generated directories
+# data/ — created automatically by output_guard.py (section_registry.json)
+data/
+# uploads/ lives at ../uploads (palan-check/uploads), auto-created by pipeline.py
+../uploads/
+
+# Evals output
+evals/results/
+evals/.deepeval/
+.deepeval/
+
+# LightRAG graph storage (created at runtime if LightRAG is enabled)
+lightrag_storage/
+lightrag_data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Mypy / Ruff
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log
+logs/

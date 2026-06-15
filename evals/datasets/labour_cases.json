@@ -1,0 +1,137 @@
+[
+  {
+    "id": "gratuity-001",
+    "input": "When does an employee become eligible for gratuity at NovaPay?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under the Payment of Gratuity Act 1972, an employee becomes eligible for gratuity after completing 5 years of continuous service with NovaPay. On resignation, retirement, or death, the employee is entitled to 15 days' salary for each year of service. The maximum gratuity payable is ₹20 lakh.",
+    "expected_citations": ["Payment of Gratuity Act 1972", "Gratuity Act Sec 4"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "pf-001",
+    "input": "What are FreshBasket's PF deduction obligations for their 120 employees?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "FreshBasket with 120 employees is covered by the Employees' Provident Fund and Miscellaneous Provisions Act 1952. The employer must deduct 12% of basic salary (plus DA) as employee's PF contribution and match it with an equal 12% employer contribution. Monthly PF returns must be filed with the EPFO.",
+    "expected_citations": ["EPF Act 1952", "EPF Act Sec 6"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "esic-001",
+    "input": "Does FreshBasket need to register under ESIC?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Yes. FreshBasket with 120 employees is required to register under the Employees' State Insurance Act 1948. Establishments with 10 or more employees in notified areas must register. The employer contributes 3.25% and the employee contributes 0.75% of gross wages. This provides medical and disability benefits to employees.",
+    "expected_citations": ["ESI Act 1948", "ESI Act Sec 2(12)"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "minimum-wage-001",
+    "input": "What minimum wage obligations apply to NovaPay's employees in Bengaluru?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under the Minimum Wages Act 1948, NovaPay must pay at least the minimum wage notified by the Karnataka government for IT/ITeS sector employees in Bengaluru. The Code on Wages 2019 (when notified) will replace this with a national floor wage. Failure to pay minimum wages attracts penalties under the Act.",
+    "expected_citations": ["Minimum Wages Act 1948", "Code on Wages 2019"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "maternity-001",
+    "input": "What maternity benefits must FreshBasket provide?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under the Maternity Benefit Act 1961, FreshBasket must provide 26 weeks of paid maternity leave for women employees who have worked at least 80 days in the preceding 12 months. FreshBasket, with 120+ employees, must also provide creche facilities. The Act also requires nursing breaks and protection from dismissal during maternity leave.",
+    "expected_citations": ["Maternity Benefit Act 1961", "Maternity Benefit Act Sec 5"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "shops-001",
+    "input": "What are EduSpark's obligations under the Shops and Establishments Act in Hyderabad?",
+    "tenant_slug": "eduspark",
+    "expected_output": "EduSpark must register under the Telangana Shops and Establishments Act within 30 days of commencing business. Requirements include: maintaining registers of employees and wages, compliance with working hours (not exceeding 8 hours/day or 48 hours/week), paid annual leave of 12 days, and display of the registration certificate at the workplace.",
+    "expected_citations": ["Telangana Shops and Establishments Act", "Shops Act Registration"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "contract-labour-001",
+    "input": "FreshBasket uses contract delivery workers. What are their Labour Code obligations?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "FreshBasket must register as a Principal Employer under the Contract Labour (Regulation and Abolition) Act 1970 if it employs 20+ contract workers. The contractor must be licensed. FreshBasket (as principal employer) is jointly liable for payment of wages and welfare measures if the contractor defaults.",
+    "expected_citations": ["Contract Labour Act 1970", "Contract Labour Act Sec 12"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "fixed-term-001",
+    "input": "Can NovaPay hire employees on fixed-term contracts under the new Labour Codes?",
+    "tenant_slug": "novapay",
+    "expected_output": "Yes. The Industrial Relations Code 2020 recognises fixed-term employment (FTE). Fixed-term employees must receive the same wages and benefits as permanent employees proportionally. They are entitled to gratuity on a pro-rated basis even without completing 5 years. The contract must specify start and end dates.",
+    "expected_citations": ["Industrial Relations Code 2020", "IR Code Sec 2(o)"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "posh-001",
+    "input": "Does EduSpark need an Internal Complaints Committee under POSH?",
+    "tenant_slug": "eduspark",
+    "expected_output": "Yes. Under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013, every employer with 10 or more employees must constitute an Internal Complaints Committee (ICC). EduSpark with 25 employees must form an ICC, conduct annual POSH training, and submit an annual report to the District Officer.",
+    "expected_citations": ["POSH Act 2013", "POSH Act Sec 4"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "overtime-001",
+    "input": "What are the overtime rules for NovaPay's engineering team?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under the Karnataka Shops and Commercial Establishments Act, overtime must be paid at twice the normal wage rate. Maximum working hours are 8 hours per day and 48 hours per week. The Occupational Safety Health and Working Conditions Code 2020 prescribes similar limits. Any hours beyond these require overtime compensation.",
+    "expected_citations": ["Karnataka Shops Act", "OSH Code 2020"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "bonus-001",
+    "input": "When is FreshBasket required to pay a statutory bonus?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "Under the Payment of Bonus Act 1965, FreshBasket must pay an annual bonus to employees earning up to ₹21,000/month who have worked for at least 30 working days. The minimum bonus is 8.33% of wages (equivalent to one month's salary) and the maximum is 20%. The Code on Wages 2019 will subsume this when notified.",
+    "expected_citations": ["Payment of Bonus Act 1965", "Bonus Act Sec 10"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "termination-001",
+    "input": "What notice period is required before terminating an employee at NovaPay?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under the Industrial Employment (Standing Orders) Act and the Karnataka Shops Act, NovaPay must provide at least one month's written notice (or pay in lieu) before terminating an employee who has completed more than one year of service. Under the Industrial Relations Code 2020, establishments with 300+ workers (not applicable to NovaPay) require government permission for retrenchment.",
+    "expected_citations": ["Industrial Employment Standing Orders Act", "Karnataka Shops Act"],
+    "expected_domain": "labour",
+    "expected_severity": "high"
+  },
+  {
+    "id": "leave-001",
+    "input": "What types of statutory leave must FreshBasket provide?",
+    "tenant_slug": "freshbasket",
+    "expected_output": "FreshBasket must provide: (1) Earned leave — minimum 1 day for every 20 days worked (Shops Act), (2) Casual leave — 8-12 days depending on state rules, (3) Sick leave — minimum 12 days per year, (4) Maternity leave — 26 weeks under Maternity Benefit Act, (5) National and festival holidays as per Maharashtra Shops Act.",
+    "expected_citations": ["Maharashtra Shops Act", "Maternity Benefit Act 1961"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "payslip-001",
+    "input": "What must be included on employee payslips under the Code on Wages?",
+    "tenant_slug": "novapay",
+    "expected_output": "Under the Code on Wages 2019 (and current Payment of Wages Act), NovaPay must provide payslips showing: gross wages, all deductions (PF, ESI, tax), net wages paid, and mode of payment. Wages must be paid by the 7th (weekly), 10th (bi-weekly), or last day of the month. Electronic payslips are acceptable.",
+    "expected_citations": ["Code on Wages 2019", "Payment of Wages Act 1936"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  },
+  {
+    "id": "internship-001",
+    "input": "Do interns at EduSpark have any statutory labour rights?",
+    "tenant_slug": "eduspark",
+    "expected_output": "Unpaid student interns are generally not covered as 'employees' under most labour laws if the internship is part of a curriculum. However, if EduSpark pays stipends to interns regularly and they perform work similar to employees, they may be classified as workmen under the Factories Act or Shops Act, attracting PF, minimum wage, and other obligations.",
+    "expected_citations": ["Minimum Wages Act 1948", "EPF Act 1952"],
+    "expected_domain": "labour",
+    "expected_severity": "medium"
+  }
+]
