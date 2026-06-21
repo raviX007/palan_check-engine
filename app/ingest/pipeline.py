@@ -22,7 +22,7 @@ from app.guards.output_guard import register_section, save_registry
 
 logger = logging.getLogger(__name__)
 
-UPLOAD_DIR = Path(__file__).resolve().parents[3] / "uploads"
+UPLOAD_DIR = Path(get_settings().UPLOAD_DIR)
 MAX_TOKENS = 7_500     # hard limit is 8192; leave headroom for edge cases
 CHUNK_OVERLAP_TOKENS = 100
 
@@ -161,6 +161,9 @@ def _expand_oversized_sections(
 async def _get_pg_pool():
     settings = get_settings()
     dsn = settings.DATABASE_URL.replace("postgresql+asyncpg://", "postgresql://")
+    # Strip query params (sslmode, channel_binding, etc.) — asyncpg raises a
+    # ValueError if sslmode appears in the DSN AND ssl= is passed as a kwarg.
+    dsn = dsn.split("?")[0]
     return await asyncpg.create_pool(dsn, ssl="require")
 
 
@@ -198,8 +201,26 @@ async def run(
         logger.info(f"[ingest] {len(sections)} sections from {filename}")
 
         if not sections:
-            await _mark_failed(document_id, "No sections extracted — empty or unreadable PDF")
-            return
+            # Fallback: use the top-level markdown string as one big section.
+            # This handles scanned PDFs or documents where Marker's block-level
+            # JSON has empty text but the markdown output still has content.
+            fallback_md = (marker_result.get("markdown") or "").strip()
+            if fallback_md:
+                logger.warning("[ingest] block-level parse yielded 0 sections; using top-level markdown fallback")
+                sections = [SectionData(
+                    id=uuid.uuid4(),
+                    section_heading=None,
+                    section_content=fallback_md,
+                    section_order=0,
+                    section_level=None,
+                    parent_section_id=None,
+                    start_page=1,
+                    end_page=page_count or 1,
+                    block_types=["text"],
+                )]
+            else:
+                await _mark_failed(document_id, "No sections extracted — empty or unreadable PDF")
+                return
 
         # ── 3b. Index section refs in output-guard registry ───────────
         if doc_type == "regulatory":

@@ -112,13 +112,13 @@ def search_tenant_context(
             FieldCondition(key="doc_type", match=MatchValue(value="regulatory")),
         ]
     )
-    results = client.search(
+    results = client.query_points(
         collection_name=COLLECTION,
-        query_vector=query_vector,
+        query=query_vector,
         query_filter=query_filter,
         limit=top_k,
         with_payload=True,
-    )
+    ).points
     return [
         {
             "chunk_id": r.payload["section_id"],
@@ -153,13 +153,13 @@ def search(
 
     query_filter = Filter(must=must) if must else None
 
-    results = client.search(
+    results = client.query_points(
         collection_name=COLLECTION,
-        query_vector=query_vector,
+        query=query_vector,
         query_filter=query_filter,
         limit=top_k,
         with_payload=True,
-    )
+    ).points
 
     return [
         {

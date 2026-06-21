@@ -166,7 +166,7 @@ def chunk_marker_json(marker_json: dict) -> list[SectionData]:
             else:
                 current_block_types.add("text")
                 text = _get_text(block["raw"])
-                if text and len(text) > 10:
+                if text:
                     current_texts.append(text)
 
     _flush()
