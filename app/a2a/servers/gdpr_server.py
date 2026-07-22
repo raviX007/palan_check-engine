@@ -18,7 +18,7 @@ from app.a2a.types import AgentCard, AgentSkill
 from app.graph.gdpr_agent import analyze_gdpr
 
 _CARD = AgentCard(
-    name="PalanCheck GDPR Agent",
+    name="RegulationCheck GDPR Agent",
     description=(
         "Analyses company compliance against EU GDPR (General Data Protection Regulation) "
         "(EU) 2016/679. Covers lawful basis, data subject rights, DPA obligations, "

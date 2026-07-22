@@ -18,7 +18,7 @@ from app.a2a.types import AgentCard, AgentSkill
 from app.graph.labour_agent import analyze_labour
 
 _CARD = AgentCard(
-    name="PalanCheck Labour Agent",
+    name="RegulationCheck Labour Agent",
     description=(
         "Analyses company compliance against India's four Labour Codes: "
         "Code on Wages 2019, Industrial Relations Code 2020, "

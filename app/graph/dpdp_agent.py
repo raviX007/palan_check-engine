@@ -87,7 +87,7 @@ async def analyze_dpdp(state: AgentState) -> dict:
     llm = get_chat_model().bind_tools(all_tools)
 
     system_prompt = get_prompt(
-        "palancheck/dpdp-system",
+        "regulationcheck/dpdp-system",
         fallback_content=_SYSTEM_PROMPT_FALLBACK,
     )
     history_ctx = _history_context(state.get("conversation_history") or [])

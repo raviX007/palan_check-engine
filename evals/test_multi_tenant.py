@@ -1,5 +1,5 @@
 """
-Multi-tenant reasoning tests — the killer feature of PalanCheck.
+Multi-tenant reasoning tests — the killer feature of RegulationCheck.
 
 Same compliance question, different company profile → MUST produce different answers.
 A generic answer that ignores company context is a failure, even if factually correct.

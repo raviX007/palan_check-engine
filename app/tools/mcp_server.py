@@ -1,4 +1,4 @@
-"""PalanCheck MCP Server — FastMCP implementation.
+"""RegulationCheck MCP Server — FastMCP implementation.
 
 Doc 9 Section 9.3: Wraps all compliance tools with FastMCP so any MCP-compatible
 client (Claude Desktop, another LangGraph agent, a CLI) can discover and call them.
@@ -6,7 +6,7 @@ client (Claude Desktop, another LangGraph agent, a CLI) can discover and call th
 FastMCP uses @mcp.tool() decorators — much cleaner than the raw Server API.
 
 Run standalone (stdio transport, for Claude Desktop / MCP inspector):
-    cd palan-engine
+    cd regulation-check-engine
     python -m app.tools.mcp_server
 
 Tools exposed:
@@ -27,7 +27,7 @@ from mcp.server.fastmcp import FastMCP
 
 logger = logging.getLogger(__name__)
 
-mcp = FastMCP("palancheck-compliance")
+mcp = FastMCP("regulationcheck-compliance")
 
 
 def _log_call(tool: str, **kwargs) -> None:
@@ -473,7 +473,7 @@ def get_compliance_score(
 if __name__ == "__main__":
     import logging as _logging
     _logging.basicConfig(level=_logging.INFO)
-    print("[MCP] PalanCheck compliance server starting (stdio transport)...", flush=True)
+    print("[MCP] RegulationCheck compliance server starting (stdio transport)...", flush=True)
     print("[MCP] Tools: search_regulation, check_sdf_status, calculate_ctc_compliance,", flush=True)
     print("[MCP]        check_esic_registration, check_data_transfer_legality, get_lawful_basis,", flush=True)
     print("[MCP]        search_company_documents, get_tenant_profile, get_compliance_score", flush=True)

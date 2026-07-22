@@ -34,7 +34,7 @@ from app.graph.answer_streamer import stream_final_answer
 from app.graph.eval_runner import run_eval_stream
 from app.tracing.setup import get_langfuse_handler
 from app.ingest import pipeline, qdrant_store
-from app.utils.exceptions import PalanCheckError, RateLimitError, RetrieverError
+from app.utils.exceptions import RegulationCheckError, RateLimitError, RetrieverError
 from app.guards.input_guard import check_input, BLOCKED_RESPONSE
 from app.guards.output_guard import validate_citations, load_registry
 from app.tracing.langfuse_spans import update_trace_session
@@ -74,7 +74,7 @@ def _sse(event_type: str, data: str) -> str:
     """Format a single SSE event. All data values are JSON strings."""
     return f"event: {event_type}\ndata: {data}\n\n"
 
-app = FastAPI(title="PalanCheck Engine")
+app = FastAPI(title="RegulationCheck Engine")
 
 
 @app.on_event("startup")
@@ -82,7 +82,7 @@ async def startup() -> None:
     load_registry()
 
 
-def _status_for(exc: PalanCheckError) -> int:
+def _status_for(exc: RegulationCheckError) -> int:
     if isinstance(exc, RateLimitError):
         return 429
     if isinstance(exc, RetrieverError):
@@ -90,8 +90,8 @@ def _status_for(exc: PalanCheckError) -> int:
     return 500
 
 
-@app.exception_handler(PalanCheckError)
-async def palancheck_error_handler(_request: Request, exc: PalanCheckError) -> JSONResponse:
+@app.exception_handler(RegulationCheckError)
+async def regulationcheck_error_handler(_request: Request, exc: RegulationCheckError) -> JSONResponse:
     return JSONResponse(
         status_code=_status_for(exc),
         content={"error": exc.error_code, "message": exc.message, "details": exc.details},

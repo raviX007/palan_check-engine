@@ -1,4 +1,4 @@
-"""A2A protocol types — implements the subset of the spec used by PalanCheck.
+"""A2A protocol types — implements the subset of the spec used by RegulationCheck.
 
 Wire format overview:
   Discovery : GET  /.well-known/agent.json  → AgentCard

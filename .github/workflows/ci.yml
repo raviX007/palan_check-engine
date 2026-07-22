@@ -1,4 +1,4 @@
-name: palan-engine CI
+name: regulation-check-engine CI
 
 on:
   push:

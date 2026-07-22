@@ -1,5 +1,5 @@
 """
-Shared pytest fixtures for the PalanCheck eval suite.
+Shared pytest fixtures for the RegulationCheck eval suite.
 
 Tenant profiles are fixtures (not DB calls) so evals run without a live API server.
 The compliance_graph is invoked directly — this suite tests the engine, not the HTTP layer.
@@ -67,7 +67,7 @@ def judge_llm():
 
 
 # ---------------------------------------------------------------------------
-# Tenant profile fixtures (mirrors palan-api seed_tenants.py)
+# Tenant profile fixtures (mirrors regulation-check-api seed_tenants.py)
 # ---------------------------------------------------------------------------
 
 TENANT_PROFILES = {

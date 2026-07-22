@@ -1,6 +1,6 @@
 """MCP Client Example — Doc 9 Section 9.4.
 
-Shows two ways to consume the PalanCheck MCP server:
+Shows two ways to consume the RegulationCheck MCP server:
 
 1. Direct call  — connect, list tools, call one tool (simplest test)
 2. LangGraph    — wire MCP tools into a React agent (the production pattern)
@@ -81,7 +81,7 @@ async def langgraph_with_mcp_example(
     from app.llm.provider import get_chat_model
 
     server_params = {
-        "palancheck": {
+        "regulationcheck": {
             "command": "python",
             "args": ["-m", "app.tools.mcp_server"],
             "transport": "stdio",
