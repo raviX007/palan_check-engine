@@ -1,6 +1,6 @@
 # PDF Document Processing & RAG Pipeline — Complete Guide
 
-> **Project:** PalanCheck
+> **Project:** RegulationCheck
 > **Audience:** Ravi (fresher-friendly — assumes zero prior context)
 > **Last Updated:** May 2026
 

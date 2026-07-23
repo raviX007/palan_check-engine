@@ -35,8 +35,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000"
 
     # File storage — overridden to /app/uploads via ENV in Dockerfile for Docker.
-    # Default "uploads" is relative to CWD, so running from palan-engine/ locally
-    # creates palan-engine/uploads/ without needing anything in .env.
+    # Default "uploads" is relative to CWD, so running from regulation-check-engine/ locally
+    # creates regulation-check-engine/uploads/ without needing anything in .env.
     UPLOAD_DIR: str = "uploads"
 
     # A2A — Agent-to-Agent protocol

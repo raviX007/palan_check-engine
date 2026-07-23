@@ -90,7 +90,7 @@ async def analyze_labour(state: AgentState) -> dict:
     llm = get_chat_model().bind_tools(all_tools)
 
     system_prompt = get_prompt(
-        "palancheck/labour-system",
+        "regulationcheck/labour-system",
         fallback_content=_SYSTEM_PROMPT,
     )
     history_ctx = _history_context(state.get("conversation_history") or [])

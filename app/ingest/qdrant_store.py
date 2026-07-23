@@ -12,7 +12,7 @@ from qdrant_client.models import (
 )
 from app.config import get_settings
 
-COLLECTION = "palan_sections"
+COLLECTION = "regulation_check_sections"
 VECTOR_SIZE = 1536
 
 

@@ -18,7 +18,7 @@ from app.a2a.types import AgentCard, AgentSkill
 from app.graph.dpdp_agent import analyze_dpdp
 
 _CARD = AgentCard(
-    name="PalanCheck DPDP Agent",
+    name="RegulationCheck DPDP Agent",
     description=(
         "Analyses company compliance against India's Digital Personal Data Protection "
         "Act 2023 (DPDP Act) and DPDP Rules 2025. Uses tool-calling to retrieve relevant "

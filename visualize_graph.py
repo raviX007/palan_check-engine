@@ -1,5 +1,5 @@
 """
-Visualize the PalanCheck compliance LangGraph pipeline.
+Visualize the RegulationCheck compliance LangGraph pipeline.
 Run: python visualize_graph.py
 """
 import matplotlib
@@ -187,10 +187,10 @@ ax.annotate("", xy=(legend_x + 0.8, arrow_y2), xytext=(legend_x, arrow_y2),
 ax.text(legend_x + 1.0, arrow_y2, "Fan-in to synthesis", fontsize=8, color="#50b860", va="center")
 
 # ── Title ────────────────────────────────────────────────────────────────────
-ax.text(CX, 19.7, "PalanCheck — LangGraph Compliance Pipeline",
+ax.text(CX, 19.7, "RegulationCheck — LangGraph Compliance Pipeline",
         ha="center", va="center", fontsize=14, fontweight="bold",
         color=C_TEXT)
-ax.text(CX, 19.35, "palancheck-engine / app / graph / compliance_graph.py",
+ax.text(CX, 19.35, "regulation-check-engine / app / graph / compliance_graph.py",
         ha="center", va="center", fontsize=8, color=C_LABEL, family="monospace")
 
 plt.tight_layout(pad=0.5)

@@ -1,4 +1,4 @@
-name: Build & Deploy palan-engine
+name: Build & Deploy regulation-check-engine
 
 on:
   push:
@@ -10,10 +10,10 @@ permissions:
 
 env:
   AWS_REGION: ap-south-1
-  ECR_REPOSITORY: palan-engine
-  DOCKER_NETWORK: palan-net
-  CONTAINER_NAME: palan-engine
-  SECRET_ID: palan-check/engine
+  ECR_REPOSITORY: regulation-check-engine
+  DOCKER_NETWORK: regulation-check-net
+  CONTAINER_NAME: regulation-check-engine
+  SECRET_ID: regulation-check/engine
 
 jobs:
   build-and-deploy:

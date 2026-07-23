@@ -86,7 +86,7 @@ async def analyze_gdpr(state: AgentState) -> dict:
     llm = get_chat_model().bind_tools(all_tools)
 
     system_prompt = get_prompt(
-        "palancheck/gdpr-system",
+        "regulationcheck/gdpr-system",
         fallback_content=_SYSTEM_PROMPT,
     )
     history_ctx = _history_context(state.get("conversation_history") or [])

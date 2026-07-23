@@ -38,7 +38,7 @@ async def stream_final_answer(
         for r in domain_responses
     )
 
-    system_prompt = get_prompt("palancheck/answer-streamer", fallback_content=_SYSTEM)
+    system_prompt = get_prompt("regulationcheck/answer-streamer", fallback_content=_SYSTEM)
     stream = await client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[

@@ -69,7 +69,7 @@ async def synthesize(state: AgentState) -> dict:
     profile = state.get("tenant_profile") or {}
 
     prompt = get_prompt(
-        "palancheck/synthesis",
+        "regulationcheck/synthesis",
         fallback_file="synthesis.txt",
         domain_responses=json.dumps(domain_responses, indent=2),
         query=state["query"],

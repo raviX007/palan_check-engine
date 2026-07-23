@@ -1,7 +1,7 @@
 """
 G-Eval metric: Multi-Tenant Differentiation
 
-The killer feature of PalanCheck: same question, different company profile = different answer.
+The killer feature of RegulationCheck: same question, different company profile = different answer.
 A generic answer that ignores company-specific attributes scores 0.
 """
 

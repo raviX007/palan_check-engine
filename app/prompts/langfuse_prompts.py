@@ -6,22 +6,22 @@ so they can be edited, versioned, and A/B-tested without a code deploy.
 Usage:
     from app.prompts.langfuse_prompts import get_prompt
 
-    # Fetches "palancheck/router" from Langfuse, compiles {{query}} and {{jurisdiction}},
+    # Fetches "regulationcheck/router" from Langfuse, compiles {{query}} and {{jurisdiction}},
     # and falls back to prompts/router.txt if Langfuse is unreachable.
     text = get_prompt(
-        name="palancheck/router",
+        name="regulationcheck/router",
         fallback_file="router.txt",
         query="Does NovaPay need a DPO?",
         jurisdiction="IN",
     )
 
 Langfuse prompt names (create these in the Langfuse UI → Prompts):
-    palancheck/router          — router.txt          vars: {{query}}, {{jurisdiction}}
-    palancheck/dpdp-system     — (hardcoded string)  no vars (static system prompt)
-    palancheck/labour-system   — (hardcoded string)  no vars
-    palancheck/gdpr-system     — (hardcoded string)  no vars
-    palancheck/synthesis       — synthesis.txt       vars: {{domain_responses}}, {{query}}, {{company_name}}, {{jurisdiction}}
-    palancheck/answer-streamer — (hardcoded string)  no vars
+    regulationcheck/router          — router.txt          vars: {{query}}, {{jurisdiction}}
+    regulationcheck/dpdp-system     — (hardcoded string)  no vars (static system prompt)
+    regulationcheck/labour-system   — (hardcoded string)  no vars
+    regulationcheck/gdpr-system     — (hardcoded string)  no vars
+    regulationcheck/synthesis       — synthesis.txt       vars: {{domain_responses}}, {{query}}, {{company_name}}, {{jurisdiction}}
+    regulationcheck/answer-streamer — (hardcoded string)  no vars
 
 Langfuse uses {{variable}} double-brace syntax.
 The local .txt fallback files use {variable} single-brace syntax — handled automatically.
@@ -72,7 +72,7 @@ def get_prompt(
     """Fetch a prompt from Langfuse and compile it with the given variables.
 
     Args:
-        name:             Langfuse prompt name, e.g. "palancheck/router".
+        name:             Langfuse prompt name, e.g. "regulationcheck/router".
         fallback_file:    Filename inside app/prompts/ to use when Langfuse is
                           unreachable, e.g. "router.txt".
         fallback_content: Hardcoded string to use when there is no local file

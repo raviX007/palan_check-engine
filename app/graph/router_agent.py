@@ -22,7 +22,7 @@ async def route_query(state: AgentState) -> dict:
 
     jurisdiction = (state.get("tenant_profile") or {}).get("jurisdiction", "IN")
     prompt = get_prompt(
-        "palancheck/router",
+        "regulationcheck/router",
         fallback_file="router.txt",
         query=state["query"],
         jurisdiction=jurisdiction,

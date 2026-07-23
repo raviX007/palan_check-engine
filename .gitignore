@@ -25,7 +25,7 @@ ENV/
 # Runtime-generated directories
 # data/ — created automatically by output_guard.py (section_registry.json)
 data/
-# uploads/ lives at ../uploads (palan-check/uploads), auto-created by pipeline.py
+# uploads/ lives at ../uploads (regulation-check/uploads), auto-created by pipeline.py
 ../uploads/
 
 # Evals output

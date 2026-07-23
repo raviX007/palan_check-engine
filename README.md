@@ -1,14 +1,14 @@
-# PalanCheck Engine (`palan-engine`)
+# RegulationCheck Engine (`regulation-check-engine`)
 
-AI engine for PalanCheck — an agentic compliance platform for Indian and EU regulatory frameworks (DPDP Act 2023, India Labour Codes, GDPR).
+AI engine for RegulationCheck — an agentic compliance platform for Indian and EU regulatory frameworks (DPDP Act 2023, India Labour Codes, GDPR).
 
-This service runs the LangGraph multi-agent graph, handles PDF ingestion, serves SSE-streamed chat responses, and exposes compliance tools via MCP. It is called by `palan-api` and streams results directly to the frontend.
+This service runs the LangGraph multi-agent graph, handles PDF ingestion, serves SSE-streamed chat responses, and exposes compliance tools via MCP. It is called by `regulation-check-api` and streams results directly to the frontend.
 
 ```
-palan-api  →  POST /ingest          (document bytes)
-palan-api  →  POST /chat/stream     (query + tenant context)
+regulation-check-api  →  POST /ingest          (document bytes)
+regulation-check-api  →  POST /chat/stream     (query + tenant context)
                ↓  SSE tokens stream back
-palan-web  ←  real-time compliance answer
+regulation-check-web  ←  real-time compliance answer
 ```
 
 ---
@@ -61,7 +61,7 @@ Each domain node is **A2A-aware**: with `A2A_MODE=true` it delegates to a remote
 ## Project structure
 
 ```
-palan-engine/
+regulation-check-engine/
 ├── app/
 │   ├── main.py                   # FastAPI app — /chat/stream, /ingest, /eval/run, /report/generate
 │   ├── config.py                 # Pydantic Settings (all env vars)
@@ -143,7 +143,7 @@ palan-engine/
 ## Prerequisites
 
 - Python 3.11+
-- PostgreSQL 15+ (shared with `palan-api`)
+- PostgreSQL 15+ (shared with `regulation-check-api`)
 - Qdrant (local Docker or cloud)
 - OpenAI API key (primary LLM — `gpt-4o-mini`)
 - Google API key (embeddings — `text-embedding-004`)
@@ -159,7 +159,7 @@ palan-engine/
 ### 1. Create virtual environment
 
 ```bash
-cd palan-engine
+cd regulation-check-engine
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -e .
@@ -182,7 +182,7 @@ GOOGLE_API_KEY=...          # Gemini embeddings
 QDRANT_URL=http://localhost:6333
 QDRANT_API_KEY=             # leave empty for local Qdrant
 
-# Database (same PostgreSQL as palan-api)
+# Database (same PostgreSQL as regulation-check-api)
 DATABASE_URL=postgresql://user:password@localhost:5432/palancheck
 
 # PDF extraction
@@ -272,12 +272,12 @@ Prompts are stored in Langfuse and fetched at runtime. Each has a local `.txt` f
 
 | Langfuse name | Fallback file | Variables |
 |---|---|---|
-| `palancheck/router` | `router.txt` | `{{query}}`, `{{jurisdiction}}` |
-| `palancheck/synthesis` | `synthesis.txt` | `{{domain_responses}}`, `{{query}}`, `{{company_name}}`, `{{jurisdiction}}` |
-| `palancheck/dpdp-system` | hardcoded string | none |
-| `palancheck/gdpr-system` | hardcoded string | none |
-| `palancheck/labour-system` | hardcoded string | none |
-| `palancheck/answer-streamer` | hardcoded string | none |
+| `regulationcheck/router` | `router.txt` | `{{query}}`, `{{jurisdiction}}` |
+| `regulationcheck/synthesis` | `synthesis.txt` | `{{domain_responses}}`, `{{query}}`, `{{company_name}}`, `{{jurisdiction}}` |
+| `regulationcheck/dpdp-system` | hardcoded string | none |
+| `regulationcheck/gdpr-system` | hardcoded string | none |
+| `regulationcheck/labour-system` | hardcoded string | none |
+| `regulationcheck/answer-streamer` | hardcoded string | none |
 
 Create all 6 prompts in Langfuse UI → Prompts, set label `production`, use `{{double braces}}` for variables.
 
@@ -349,7 +349,7 @@ python evals/run_full_suite.py --domain dpdp
 | Directory | Created by | Purpose |
 |---|---|---|
 | `data/` | `output_guard.py` on first startup | Stores `section_registry.json` for citation verification |
-| `../uploads/` | `pipeline.py` on first ingest | Saves ingested PDF files (at `palan-check/uploads/`) |
+| `../uploads/` | `pipeline.py` on first ingest | Saves ingested PDF files (at `regulation-check/uploads/`) |
 
 Neither needs to exist beforehand — both are created automatically with `mkdir(parents=True, exist_ok=True)`.
 
@@ -359,9 +359,9 @@ Neither needs to exist beforehand — both are created automatically with `mkdir
 
 | Service | Port | Role |
 |---------|------|------|
-| `palan-web` | 3000 | Next.js frontend |
-| `palan-api` | 8000 | REST API + auth + DB |
-| `palan-engine` | 8001 | This service — AI engine + SSE |
+| `regulation-check-web` | 3000 | Next.js frontend |
+| `regulation-check-api` | 8000 | REST API + auth + DB |
+| `regulation-check-engine` | 8001 | This service — AI engine + SSE |
 | DPDP A2A agent | 8002 | Domain agent (A2A mode only) |
 | Labour A2A agent | 8003 | Domain agent (A2A mode only) |
 | GDPR A2A agent | 8004 | Domain agent (A2A mode only) |

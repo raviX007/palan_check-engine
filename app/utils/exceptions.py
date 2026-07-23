@@ -1,7 +1,7 @@
-"""Custom exception hierarchy for PalanCheck engine."""
+"""Custom exception hierarchy for RegulationCheck engine."""
 
 
-class PalanCheckError(Exception):
+class RegulationCheckError(Exception):
     def __init__(self, message: str, error_code: str, details: dict | None = None):
         self.message = message
         self.error_code = error_code
@@ -9,21 +9,21 @@ class PalanCheckError(Exception):
         super().__init__(message)
 
 
-class RetrieverError(PalanCheckError):
+class RetrieverError(RegulationCheckError):
     """Search / retrieval failures (Qdrant, BM25)."""
 
 
-class RerankerError(PalanCheckError):
+class RerankerError(RegulationCheckError):
     """Reranking failures — non-critical, has fallback."""
 
 
-class LLMError(PalanCheckError):
+class LLMError(RegulationCheckError):
     """LLM call failures (OpenAI, etc.)."""
 
 
-class RateLimitError(PalanCheckError):
+class RateLimitError(RegulationCheckError):
     """External API rate limit exceeded."""
 
 
-class InputGuardError(PalanCheckError):
+class InputGuardError(RegulationCheckError):
     """Query blocked by the input guard."""

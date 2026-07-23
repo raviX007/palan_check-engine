@@ -1,8 +1,8 @@
 """
-Run the full PalanCheck eval suite and push results to Langfuse.
+Run the full RegulationCheck eval suite and push results to Langfuse.
 
 Usage:
-    cd palan-engine
+    cd regulation-check-engine
     python evals/run_full_suite.py
 
     # Run specific domain only:
@@ -182,7 +182,7 @@ def _run_multi_tenant(judge) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description="PalanCheck full eval suite")
+    parser = argparse.ArgumentParser(description="RegulationCheck full eval suite")
     parser.add_argument("--domain", choices=["dpdp", "labour", "gdpr", "cross", "multi"], default=None)
     parser.add_argument("--no-report", action="store_true", help="Skip Langfuse reporting")
     args = parser.parse_args()
